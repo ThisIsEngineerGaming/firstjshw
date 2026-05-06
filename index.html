@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hello JS World!</title>
+  <link rel="stylesheet" href="css/style.css">
+
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.png">
+</head>
+
+<body id="body">
+
+<img src="./img/dundun.jpg" alt="boo" id="square">
+<img src="./img/dundun.jpg" alt="boo" id="square2">
+<script>
+  let body = document.getElementById("body");
+  body.addEventListener("keydown", move);
+
+  let square = document.getElementById('square');
+  square.style.position = 'absolute';
+  square.style.height = "100px";
+  square.style.width = "100px";
+  square2.style.position = 'absolute';
+  square2.style.height = "100px";
+  square2.style.width = "100px";
+  // square.style.backgroundColor = "red";
+  let x = 50;
+  let y = 50;
+  let x1 = 250;
+  let y1 = 50;
+  square2.style.left = x1 + "px";
+  square2.style.right = y1 + "px";
+  function move(event) {
+    if (event.keyCode === 37) {
+      x -= 10;
+      square.style.left = x + "px";
+    } else if (event.keyCode === 39) {
+      x += 10;
+      square.style.left = x + "px";
+    } else if (event.keyCode === 38) {
+      y -= 10;
+      square.style.top = y + "px";
+    } else if (event.keyCode === 40) {
+      y += 10;
+      square.style.top = y + "px";
+    }
+    function away(a, b) {
+      return Math.abs(a - b) <= 90;
+    }
+    if (away(x, x1) && away(y, y1)) {
+      alert("you found him, your problem now")
+    }
+
+  }
+</script>
+</body>
+</html>
